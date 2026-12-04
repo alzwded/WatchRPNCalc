@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 Vlad Meșco
+ *
+ * RPNCalc — a standalone Wear OS RPN calculator.
+ *
+ * BSD 2-Clause License; see the LICENSE file for the full text.
+ */
+
 package alzwded.rpncalc.presentation
 
 import alzwded.rpncalc.engine.RpnKey

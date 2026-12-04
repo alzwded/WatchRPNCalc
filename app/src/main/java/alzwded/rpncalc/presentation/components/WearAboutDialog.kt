@@ -1,5 +1,16 @@
+/*
+ * Copyright (c) 2026 Vlad Meșco
+ *
+ * RPNCalc — a standalone Wear OS RPN calculator.
+ *
+ * BSD 2-Clause License; see the LICENSE file for the full text.
+ */
+
 package alzwded.rpncalc.presentation.components
 
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -10,7 +21,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.wear.compose.foundation.lazy.TransformingLazyColumn
 import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
@@ -62,7 +75,7 @@ internal fun AboutDialogContent(onDismissRequest: () -> Unit) {
         item {
             ListHeader {
                 Text(
-                    text = "RPN Calc",
+                    text = "RPNCalc",
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.primary,
                 )
@@ -84,6 +97,37 @@ internal fun AboutDialogContent(onDismissRequest: () -> Unit) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 8.dp),
+            )
+        }
+        item {
+            Text(
+                text = "Copyright (c) 2026 Vlad Meșco\nBSD 2-Clause License",
+                style = MaterialTheme.typography.bodySmall,
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 12.dp),
+            )
+        }
+        item {
+            val context = LocalContext.current
+            Text(
+                text = "Report issues & contribute:\ngithub.com/alzwded/WatchRPNCalc",
+                style = MaterialTheme.typography.bodySmall,
+                textAlign = TextAlign.Center,
+                color = MaterialTheme.colorScheme.primary,
+                textDecoration = TextDecoration.Underline,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 8.dp)
+                    .clickable {
+                        context.startActivity(
+                            Intent(
+                                Intent.ACTION_VIEW,
+                                Uri.parse("https://github.com/alzwded/WatchRPNCalc"),
+                            )
+                        )
+                    },
             )
         }
         item {
