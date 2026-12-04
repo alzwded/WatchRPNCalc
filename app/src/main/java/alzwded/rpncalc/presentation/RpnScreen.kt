@@ -1,8 +1,10 @@
 package alzwded.rpncalc.presentation
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,6 +20,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -97,6 +100,7 @@ fun RpnApp(haptics: HapticHelper) {
     Box(
         Modifier
             .fillMaxSize()
+            .background(Color.Black)
             .onBottomEdgeSwipeUp {
                 haptics.actionClick()
                 showAbout = true
@@ -105,13 +109,11 @@ fun RpnApp(haptics: HapticHelper) {
         if (showStackViewer) {
             StackViewerScreen(
                 registers = uiState.registers,
-                onClose = { showStackViewer = false },
+                onDismissRequest = { showStackViewer = false },
             )
         } else {
-            CalculatorContent(
+            RpnCalculatorScreen(
                 uiState = uiState,
-                shifted = false,
-                onShiftedChange = {},
                 haptics = haptics,
                 onKey = viewModel::onKey,
                 onOpenStackViewer = { showStackViewer = true },
@@ -147,6 +149,7 @@ fun RpnCalculatorScreen(
 /**
  * Dual-layer 5-row key matrix with the Z/Y/X readout and header actions.
  * [shifted] is hoisted so previews can render the secondary layer.
+ * Sized for a ~226 dp round viewport (450 px @ ~2x density).
  */
 @Composable
 internal fun CalculatorContent(
@@ -188,13 +191,16 @@ internal fun CalculatorContent(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = 8.dp, vertical = 4.dp),
-        verticalArrangement = Arrangement.spacedBy(3.dp),
+            .padding(horizontal = 6.dp, vertical = 2.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         // Header: stack inspector (L), Z/Y/X readout, backspace.
+        // Pulled inward: the circle is narrow at this height.
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 26.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             SmallKey(label = "L", onClick = { dispatch(KeyDef("L", opensStackViewer = true)) })
@@ -202,9 +208,9 @@ internal fun CalculatorContent(
                 modifier = Modifier.weight(1f),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                RegisterText(text = "Z ${uiState.zDisplay}", fontSize = 9.sp, bold = false)
-                RegisterText(text = "Y ${uiState.yDisplay}", fontSize = 9.sp, bold = false)
-                RegisterText(text = uiState.xDisplay, fontSize = 22.sp, bold = true)
+                RegisterText(text = "Z ${uiState.zDisplay}", fontSize = 7.sp, bold = false)
+                RegisterText(text = "Y ${uiState.yDisplay}", fontSize = 7.sp, bold = false)
+                RegisterText(text = uiState.xDisplay, fontSize = 15.sp, bold = true)
             }
             SmallKey(
                 label = "<x]",
@@ -213,17 +219,19 @@ internal fun CalculatorContent(
         }
 
         rows.forEachIndexed { rowIndex, row ->
-            // Radial insets: Row 1 sits near the top bezel, Row 5 near the bottom curve.
+            // Radial insets per row: keep every key inside the circle at its height.
             val horizontalInset = when (rowIndex) {
                 0 -> 10.dp
-                4 -> 52.dp
-                else -> 0.dp
+                1 -> 6.dp
+                3 -> 14.dp
+                4 -> 46.dp
+                else -> 6.dp
             }
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = horizontalInset),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(3.dp),
             ) {
                 row.forEach { def ->
                     KeypadButton(
@@ -232,7 +240,7 @@ internal fun CalculatorContent(
                         onClick = { dispatch(def) },
                         modifier = Modifier
                             .weight(1f)
-                            .height(if (rowIndex == 0) 34.dp else 38.dp),
+                            .height(24.dp),
                     )
                 }
             }
@@ -246,11 +254,7 @@ private fun RegisterText(text: String, fontSize: TextUnit, bold: Boolean) {
         text = text,
         fontSize = fontSize,
         fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
-        color = if (bold) {
-            MaterialTheme.colorScheme.onSurface
-        } else {
-            MaterialTheme.colorScheme.onSurfaceVariant
-        },
+        color = Color.White,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         textAlign = TextAlign.Center,
@@ -261,10 +265,18 @@ private fun RegisterText(text: String, fontSize: TextUnit, bold: Boolean) {
 private fun SmallKey(label: String, onClick: () -> Unit) {
     Button(
         onClick = onClick,
-        modifier = Modifier.width(48.dp).height(30.dp),
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(2.dp),
+        modifier = Modifier
+            .width(34.dp)
+            .height(22.dp),
+        contentPadding = PaddingValues(1.dp),
     ) {
-        Text(text = label, fontSize = 9.sp, maxLines = 1)
+        Text(
+            text = label,
+            fontSize = 8.sp,
+            maxLines = 1,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+        )
     }
 }
 
@@ -283,18 +295,27 @@ private fun KeypadButton(
     val colors = if (isShiftKey && shifted) {
         // Latched shift key: inverted background/foreground.
         ButtonDefaults.buttonColors(
-            containerColor = MaterialTheme.colorScheme.onPrimaryContainer,
-            contentColor = MaterialTheme.colorScheme.primaryContainer,
+            containerColor = Color.White,
+            contentColor = Color.Black,
         )
     } else {
-        ButtonDefaults.buttonColors()
+        ButtonDefaults.buttonColors(
+            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        )
     }
     Button(
         onClick = onClick,
         modifier = modifier,
         colors = colors,
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(1.dp),
+        contentPadding = PaddingValues(1.dp),
     ) {
-        Text(text = def.label, fontSize = 12.sp, maxLines = 1)
+        Text(
+            text = def.label,
+            fontSize = 10.sp,
+            maxLines = 1,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+        )
     }
 }

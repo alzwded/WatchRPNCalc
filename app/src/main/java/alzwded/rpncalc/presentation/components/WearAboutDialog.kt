@@ -35,63 +35,70 @@ fun WearAboutDialog(
         visible = showDialog,
         onDismissRequest = onDismissRequest,
     ) {
-        val listState = rememberTransformingLazyColumnState()
-        val focusRequester = remember { FocusRequester() }
+        AboutDialogContent(onDismissRequest = onDismissRequest)
+    }
+}
 
-        TransformingLazyColumn(
-            state = listState,
-            modifier = Modifier
-                .fillMaxSize()
-                .focusRequester(focusRequester)
-                .focusable()
-                .rotaryScrollable(
-                    behavior = RotaryScrollableDefaults.behavior(scrollableState = listState),
-                    focusRequester = focusRequester,
-                ),
-        ) {
-            item {
-                ListHeader {
-                    Text(
-                        text = "RPN Calc",
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                }
-            }
-            item {
+/**
+ * Dialog body, extracted so previews can render it directly — layoutlib does
+ * not composite Wear Dialog windows into preview renders.
+ */
+@Composable
+internal fun AboutDialogContent(onDismissRequest: () -> Unit) {
+    val listState = rememberTransformingLazyColumnState()
+    val focusRequester = remember { FocusRequester() }
+
+    TransformingLazyColumn(
+        state = listState,
+        modifier = Modifier
+            .fillMaxSize()
+            .focusRequester(focusRequester)
+            .focusable()
+            .rotaryScrollable(
+                behavior = RotaryScrollableDefaults.behavior(scrollableState = listState),
+                focusRequester = focusRequester,
+            ),
+    ) {
+        item {
+            ListHeader {
                 Text(
-                    text = "v1.0.0 (Rev 5 Specification)",
-                    style = MaterialTheme.typography.bodySmall,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth(),
+                    text = "RPN Calc",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.primary,
                 )
             }
-            item {
-                Text(
-                    text = "Engine: 64-Level BigDecimal\nPrecision: 10 Decimals\nStandalone Wear OS",
-                    style = MaterialTheme.typography.bodySmall,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 8.dp),
-                )
-            }
-            item {
-                Button(
-                    onClick = onDismissRequest,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 12.dp),
-                ) {
-                    Text(text = "Close")
-                }
+        }
+        item {
+            Text(
+                text = "v1.0.0 (Rev 5 Specification)",
+                style = MaterialTheme.typography.bodySmall,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+        item {
+            Text(
+                text = "Engine: 64-Level BigDecimal\nPrecision: 10 Decimals\nStandalone Wear OS",
+                style = MaterialTheme.typography.bodySmall,
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 8.dp),
+            )
+        }
+        item {
+            Button(
+                onClick = onDismissRequest,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 12.dp),
+            ) {
+                Text(text = "Close")
             }
         }
+    }
 
-        LaunchedEffect(showDialog) {
-            if (showDialog) {
-                focusRequester.requestFocus()
-            }
-        }
+    LaunchedEffect(Unit) {
+        focusRequester.requestFocus()
     }
 }

@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.wear.compose.ui.tooling.preview.WearPreviewDevices
 import androidx.wear.compose.ui.tooling.preview.WearPreviewFontScales
+import alzwded.rpncalc.presentation.components.AboutDialogContent
 import alzwded.rpncalc.presentation.components.HapticHelper
 import alzwded.rpncalc.presentation.components.WearAboutDialog
 import alzwded.rpncalc.presentation.theme.RPNCalcTheme
@@ -60,7 +61,9 @@ fun CalculatorShiftedPreview() {
 @Composable
 fun StackViewerPreview() {
     RPNCalcTheme {
-        StackViewerScreen(registers = previewState().registers, onClose = {})
+        // Preview the dialog body directly: layoutlib does not composite
+        // Wear Dialog windows into preview renders.
+        StackViewerContent(registers = previewState().registers, onDismissRequest = {})
     }
 }
 
@@ -69,6 +72,6 @@ fun StackViewerPreview() {
 @Composable
 fun AboutDialogPreview() {
     RPNCalcTheme {
-        WearAboutDialog(showDialog = true, onDismissRequest = {})
+        AboutDialogContent(onDismissRequest = {})
     }
 }
