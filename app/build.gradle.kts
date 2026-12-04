@@ -3,10 +3,23 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+val hasKeystore = !System.getenv("RELEASE_STORE_FILE").isNullOrEmpty()
+
 android {
     namespace = "alzwded.rpncalc"
     compileSdk {
         version = release(37)
+    }
+
+    signingConfigs {
+        if (hasKeystore) {
+            create("release") {
+                storeFile = file(System.getenv("RELEASE_STORE_FILE") ?: "/dev/null")
+                storePassword = System.getenv("RELEASE_STORE_PASSWORD")
+                keyAlias = System.getenv("RELEASE_KEY_ALIAS")
+                keyPassword = System.getenv("RELEASE_KEY_PASSWORD")
+            }
+        }
     }
 
     defaultConfig {
@@ -22,7 +35,12 @@ android {
         release {
             optimization {
                 enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+                //packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+            }
+
+            // don't sign by default assembleRelease
+            if (hasKeystore) {
+                signingConfig = signingConfigs.getByName("release")
             }
         }
     }
