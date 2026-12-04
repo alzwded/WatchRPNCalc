@@ -12,6 +12,7 @@ import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -71,6 +72,8 @@ internal fun AboutDialogContent(onDismissRequest: () -> Unit) {
                 behavior = RotaryScrollableDefaults.behavior(scrollableState = listState),
                 focusRequester = focusRequester,
             ),
+        // Bottom padding keeps the last items (Close button) above the curve.
+        contentPadding = PaddingValues(top = 8.dp, bottom = 48.dp),
     ) {
         item {
             ListHeader {
@@ -87,16 +90,6 @@ internal fun AboutDialogContent(onDismissRequest: () -> Unit) {
                 style = MaterialTheme.typography.bodySmall,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
-            )
-        }
-        item {
-            Text(
-                text = "Engine: 64-Level BigDecimal\nPrecision: 10 Decimals\nStandalone Wear OS",
-                style = MaterialTheme.typography.bodySmall,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 8.dp),
             )
         }
         item {
@@ -134,8 +127,8 @@ internal fun AboutDialogContent(onDismissRequest: () -> Unit) {
             Button(
                 onClick = onDismissRequest,
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 12.dp),
+                    .padding(top = 12.dp)
+                    .padding(horizontal = 40.dp),
             ) {
                 Text(text = "Close")
             }

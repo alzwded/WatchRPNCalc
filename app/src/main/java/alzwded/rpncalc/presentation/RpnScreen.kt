@@ -253,6 +253,15 @@ internal fun CalculatorContent(
                 }
             }
         }
+
+        // Bottom-edge gesture hint: a literal little line to pull up on.
+        Box(
+            Modifier
+                .padding(top = 4.dp)
+                .width(48.dp)
+                .height(1.dp)
+                .background(Color.White.copy(alpha = 0.4f)),
+        )
     }
 }
 
