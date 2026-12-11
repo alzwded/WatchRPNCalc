@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <!-- Circular App Icon Backdrop -->
+  <circle cx="256" cy="256" r="256" fill="#32414f"/>
+
+  <!-- Left Side: RPN Stack Registers (y over X) as Pure Vector Paths -->
+  <g fill="#f4f0e6">
+    <!-- Upper Register 'y' -->
+    <path d="M 143 88 L 167 88 Q 171 88 172.5 92 L 195 154 L 217.5 92 Q 219 88 223 88 L 246 88 Q 250 88 248.5 92 L 210 188 C 199 216 184 228 164 228 C 153 228 145 224 141 220 Q 138 217 140 213 L 148 199 Q 150 196 154 198 C 158 201 162 203 167 203 C 174 203 178 198 181 190 L 182 187 L 139.5 92 Q 138 88 143 88 Z"/>
+
+    <!-- Stack Divider Line -->
+    <rect x="108" y="251" width="168" height="10" rx="5"/>
+
+    <!-- Lower Register 'X' -->
+    <path d="M 139 296 L 165 296 Q 168 296 170 298.5 L 192 330 L 214 298.5 Q 216 296 219 296 L 245 296 Q 248.5 296 246.5 299 L 208 352 L 246.5 405 Q 248.5 408 245 408 L 219 408 Q 216 408 214 405.5 L 192 374 L 170 405.5 Q 168 408 165 408 L 139 408 Q 135.5 408 137.5 405 L 176 352 L 137.5 299 Q 135.5 296 139 296 Z"/>
+  </g>
+
+  <!-- Right Side: Vertical ENTR Action Pill -->
+  <g>
+    <!-- Stadium Pill Container -->
+    <rect x="306" y="78" width="100" height="356" rx="50" fill="#eb9f37"/>
+
+    <!-- Stacked 'E N T R' Glyphs as Pure Vector Paths -->
+    <g fill="#2c3945" fill-rule="evenodd">
+      <!-- Letter 'E' -->
+      <path d="M 332 116 L 380 116 L 380 128 L 345 128 L 345 138 L 375 138 L 375 150 L 345 150 L 345 160 L 380 160 L 380 172 L 332 172 Z"/>
+
+      <!-- Letter 'N' -->
+      <path d="M 330 190 L 344 190 L 369 224 L 369 190 L 382 190 L 382 246 L 368 246 L 343 212 L 343 246 L 330 246 Z"/>
+
+      <!-- Letter 'T' -->
+      <path d="M 330 264 L 382 264 L 382 276 L 362.5 276 L 362.5 320 L 349.5 320 L 349.5 276 L 330 276 Z"/>
+
+      <!-- Letter 'R' -->
+      <path d="M 331 338 L 362 338 C 374 338 381 345 381 355 C 381 363 376 369 368 371 L 383 394 L 368 394 L 355 372.5 L 344 372.5 L 344 394 L 331 394 Z M 344 348.5 L 344 362 L 360.5 362 C 365 362 368 359 368 355.25 C 368 351.5 365 348.5 360.5 348.5 Z"/>
+    </g>
+  </g>
+</svg>
