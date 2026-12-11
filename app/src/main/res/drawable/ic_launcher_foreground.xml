@@ -1,30 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <path android:pathData="M31,63.928c0,0 6.4,-11 12.1,-13.1c7.2,-2.6 26,-1.4 26,-1.4l38.1,38.1L107,108.928l-32,-1L31,63.928z">
-        <aapt:attr name="android:fillColor">
-            <gradient
-                android:endX="85.84757"
-                android:endY="92.4963"
-                android:startX="42.9492"
-                android:startY="49.59793"
-                android:type="linear">
-                <item
-                    android:color="#44000000"
-                    android:offset="0.0" />
-                <item
-                    android:color="#00000000"
-                    android:offset="1.0" />
-            </gradient>
-        </aapt:attr>
-    </path>
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <!-- Upper Register 'y' -->
     <path
-        android:fillColor="#FFFFFF"
-        android:fillType="nonZero"
-        android:pathData="M65.3,45.828l3.8,-6.6c0.2,-0.4 0.1,-0.9 -0.3,-1.1c-0.4,-0.2 -0.9,-0.1 -1.1,0.3l-3.9,6.7c-6.3,-2.8 -13.4,-2.8 -19.7,0l-3.9,-6.7c-0.2,-0.4 -0.7,-0.5 -1.1,-0.3C38.8,38.328 38.7,38.828 38.9,39.228l3.8,6.6C36.2,49.428 31.7,56.028 31,63.928h46C76.3,56.028 71.8,49.428 65.3,45.828zM43.4,57.328c-0.8,0 -1.5,-0.5 -1.8,-1.2c-0.3,-0.7 -0.1,-1.5 0.4,-2.1c0.5,-0.5 1.4,-0.7 2.1,-0.4c0.7,0.3 1.2,1 1.2,1.8C45.3,56.528 44.5,57.328 43.4,57.328L43.4,57.328zM64.6,57.328c-0.8,0 -1.5,-0.5 -1.8,-1.2s-0.1,-1.5 0.4,-2.1c0.5,-0.5 1.4,-0.7 2.1,-0.4c0.7,0.3 1.2,1 1.2,1.8C66.5,56.528 65.6,57.328 64.6,57.328L64.6,57.328z"
-        android:strokeWidth="1"
-        android:strokeColor="#00000000" />
+        android:fillColor="#F4F0E6"
+        android:pathData="M 143 88 L 167 88 Q 171 88 172.5 92 L 195 154 L 217.5 92 Q 219 88 223 88 L 246 88 Q 250 88 248.5 92 L 210 188 C 199 216 184 228 164 228 C 153 228 145 224 141 220 Q 138 217 140 213 L 148 199 Q 150 196 154 198 C 158 201 162 203 167 203 C 174 203 178 198 181 190 L 182 187 L 139.5 92 Q 138 88 143 88 Z" />
+
+    <!-- Stack Divider Line -->
+    <path
+        android:fillColor="#F4F0E6"
+        android:pathData="M 113,251 h 158 a 5,5 0 0 1 5,5 a 5,5 0 0 1 -5,5 h -158 a 5,5 0 0 1 -5,-5 a 5,5 0 0 1 5,-5 Z" />
+
+    <!-- Lower Register 'X' -->
+    <path
+        android:fillColor="#F4F0E6"
+        android:pathData="M 139 296 L 165 296 Q 168 296 170 298.5 L 192 330 L 214 298.5 Q 216 296 219 296 L 245 296 Q 248.5 296 246.5 299 L 208 352 L 246.5 405 Q 248.5 408 245 408 L 219 408 Q 216 408 214 405.5 L 192 374 L 170 405.5 Q 168 408 165 408 L 139 408 Q 135.5 408 137.5 405 L 176 352 L 137.5 299 Q 135.5 296 139 296 Z" />
+
+    <!-- Stadium Pill Container -->
+    <path
+        android:fillColor="#EB9F37"
+        android:pathData="M 356,78 A 50,50 0 0 1 406,128 V 384 A 50,50 0 0 1 356,434 A 50,50 0 0 1 306,384 V 128 A 50,50 0 0 1 356,78 Z" />
+
+    <!-- Letter 'E' -->
+    <path
+        android:fillColor="#2C3945"
+        android:pathData="M 332 116 L 380 116 L 380 128 L 345 128 L 345 138 L 375 138 L 375 150 L 345 150 L 345 160 L 380 160 L 380 172 L 332 172 Z" />
+
+    <!-- Letter 'N' -->
+    <path
+        android:fillColor="#2C3945"
+        android:pathData="M 330 190 L 344 190 L 369 224 L 369 190 L 382 190 L 382 246 L 368 246 L 343 212 L 343 246 L 330 246 Z" />
+
+    <!-- Letter 'T' -->
+    <path
+        android:fillColor="#2C3945"
+        android:pathData="M 330 264 L 382 264 L 382 276 L 362.5 276 L 362.5 320 L 349.5 320 L 349.5 276 L 330 276 Z" />
+
+    <!-- Letter 'R' -->
+    <path
+        android:fillColor="#2C3945"
+        android:fillType="evenOdd"
+        android:pathData="M 331 338 L 362 338 C 374 338 381 345 381 355 C 381 363 376 369 368 371 L 383 394 L 368 394 L 355 372.5 L 344 372.5 L 344 394 L 331 394 Z M 344 348.5 L 344 362 L 360.5 362 C 365 362 368 359 368 355.25 C 368 351.5 365 348.5 360.5 348.5 Z" />
 </vector>
