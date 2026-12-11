@@ -86,14 +86,6 @@ internal fun AboutDialogContent(onDismissRequest: () -> Unit) {
         }
         item {
             Text(
-                text = "v1.0.0 (Rev 5 Specification)",
-                style = MaterialTheme.typography.bodySmall,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
-        item {
-            Text(
                 text = "Copyright (c) 2026 Vlad Meșco\nBSD 2-Clause License",
                 style = MaterialTheme.typography.bodySmall,
                 textAlign = TextAlign.Center,
